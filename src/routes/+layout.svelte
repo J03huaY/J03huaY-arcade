@@ -4,14 +4,15 @@
 	import SiteHeader from '#lib/components/layout/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/layout/SiteFooter.svelte';
 
-	let { children } = $props();
+	// data.user comes from +layout.server.js: the logged-in user, or null.
+	let { data, children } = $props();
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<SiteHeader />
+<SiteHeader user={data.user} />
 
 <main>
 	{@render children()}

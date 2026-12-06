@@ -4,7 +4,9 @@
 	let { href, label } = $props();
 
 	const isCurrent = $derived(
-		href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href)
+		href === '/'
+			? page.url.pathname === '/'
+			: page.url.pathname === href || page.url.pathname.startsWith(href + '/')
 	);
 </script>
 

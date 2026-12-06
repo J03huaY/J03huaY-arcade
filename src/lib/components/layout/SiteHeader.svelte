@@ -1,10 +1,14 @@
 <script>
 	import NavLink from './NavLink.svelte';
 
+	// user: { id, username, email } when someone is logged in, otherwise null.
+	let { user } = $props();
+
 	const links = [
 		{ href: '/', label: 'Home' },
 		{ href: '/game', label: 'Puzzle' },
 		{ href: '/2048', label: '2048' },
+		{ href: '/games/battleship', label: 'Battleship' },
 		{ href: '/about', label: 'About' },
 		{ href: '/contact', label: 'Contact' }
 	];
@@ -19,6 +23,17 @@
 			{/each}
 		</ul>
 	</nav>
+	<div class="account">
+		{#if user}
+			<span class="username">Signed in as <strong>{user.username}</strong></span>
+		<form method="POST" action="/logout">
+			<button type="submit" class="logout">Log out</button>
+		</form>
+		{:else}
+			<NavLink href="/login" label="Log in" />
+			<NavLink href="/register" label="Register" />
+		{/if}
+	</div>
 </header>
 
 <style>
@@ -54,6 +69,42 @@
 		display: flex;
 		gap: var(--space-4);
 		flex-wrap: wrap;
+	}
+
+	.account {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		flex-wrap: wrap;
+	}
+
+	.account :global(.username) {
+		color: var(--color-text-muted);
+	}
+
+	.account :global(.username strong) {
+		color: var(--color-heading);
+	}
+
+	.account :global(form) {
+		margin: 0;
+	}
+
+	.account :global(.logout) {
+		font: inherit;
+		font-weight: 600;
+		min-height: 44px;
+		padding: var(--space-2) var(--space-4);
+		border: 1px solid var(--color-text-muted);
+		border-radius: var(--radius);
+		background-color: var(--color-surface);
+		color: var(--color-text);
+		cursor: pointer;
+	}
+
+	.account :global(.logout:hover) {
+		border-color: var(--color-accent);
+		color: var(--color-accent);
 	}
 
 	@media (max-width: 600px) {
