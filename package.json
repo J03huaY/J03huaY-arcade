@@ -7,10 +7,11 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
+		"start": "node build",
 		"prepare": "svelte-kit sync || echo ''"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/adapter-node": "^6.0.6",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
 		"svelte": "^5.57.2",
@@ -20,6 +21,9 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@firefly13/arcade-core": "^0.2.0"
+		"@firefly13/arcade-core": "^0.3.0"
+	},
+	"engines": {
+		"node": ">=22"
 	}
 }
