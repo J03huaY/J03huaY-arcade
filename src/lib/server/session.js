@@ -7,8 +7,9 @@ import { SESSION_COOKIE } from './api.js';
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 
 /**
- * Saves token in the SESSION_COOKIE cookie with cookies.set(name, value, options).
- * (secure is left to SvelteKit: on in production, off on http://localhost.)
+ * Saves the token in the session cookie: httpOnly (page scripts cannot read it),
+ * sameSite lax, for 7 days. (secure is left to SvelteKit: on in production,
+ * off on http://localhost.)
  *
  * @param {import('@sveltejs/kit').Cookies} cookies  event.cookies from the form action
  * @param {string} token  the token from the API's signup or login answer

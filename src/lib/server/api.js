@@ -13,14 +13,12 @@ export const SESSION_COOKIE = 'session';
  *   const { status, data } = await api('/api/auth/me', { token });
  *   const { status, data } = await api('/api/auth/login', { method: 'POST', body: { email, password } });
  *
- * - The full URL is env.API_URL followed by path (API_URL comes from .env, e.g. http://localhost:3000).
- * - If token is given, send the header  Authorization: Bearer <token>.
- * - If body is given, send it as JSON: the header  Content-Type: application/json
- *   and the body JSON.stringify(body).
- * - Read the response with res.json(). If that throws (an empty or non-JSON body),
- *   use null for data instead.
- * - Do not throw for 4xx/5xx answers: return them, and let the caller decide
- *   (a 401 from /api/auth/me just means "not logged in").
+ * - The full URL is API_URL followed by path.
+ * - A token is sent as  Authorization: Bearer <token>;  a body is sent as JSON.
+ * - data is null when the answer has no JSON body.
+ * - 4xx/5xx answers are returned, not thrown, so the caller decides what they mean
+ *   (a 401 from /api/auth/me just means "not logged in"). It only throws when the
+ *   API cannot be reached at all.
  *
  * @param {string} path  starts with /api/..., for example '/api/games'
  * @param {{ method?: string, token?: string | null, body?: unknown }} [options]

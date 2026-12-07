@@ -1,4 +1,4 @@
-// Small pure helpers for drawing a Battleship board. No Svelte here, so they are easy to test.
+// Small pure helpers for drawing a Battleship board (no Svelte in here).
 
 /**
  * What one square should look like.

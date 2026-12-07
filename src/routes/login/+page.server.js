@@ -3,9 +3,7 @@ import { api } from '#lib/server/api.js';
 import { setSessionCookie } from '#lib/server/session.js';
 
 /**
- * Someone who is already logged in has no reason to see this page.
- * - locals.user is not null: redirect(303, '/games/battleship')
- * - otherwise return {} (nothing to load)
+ * Someone who is already logged in is sent straight to the Battleship lobby.
  * @type {import('./$types').PageServerLoad}
  */
 export function load({ locals }) {
