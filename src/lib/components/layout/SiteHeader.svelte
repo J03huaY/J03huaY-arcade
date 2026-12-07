@@ -71,6 +71,11 @@
 		flex-wrap: wrap;
 	}
 
+	nav,
+	.account {
+		margin-left: auto;
+	}
+
 	.account {
 		display: flex;
 		align-items: center;
@@ -123,11 +128,18 @@
 
 		nav {
 			width: 100%;
+			margin-left: 0;
 		}
 
-		/* all five links on one row; they wrap only on very narrow screens */
+		.account {
+			margin-left: 0;
+			padding-bottom: var(--space-2);
+		}
+
+		/* six links in a 3 x 2 grid, so they line up even at 320px */
 		ul {
-			justify-content: space-between;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
 			gap: 0;
 		}
 	}

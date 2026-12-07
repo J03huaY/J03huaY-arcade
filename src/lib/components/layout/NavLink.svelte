@@ -42,7 +42,7 @@
 		bottom: var(--space-1);
 	}
 
-	/* smaller side padding on phones so all five links fit on one row; still 44px+ tall for tapping */
+	/* centred, with smaller side padding, in the phone grid; still 44px+ tall for tapping */
 	@media (max-width: 600px) {
 		a {
 			text-align: center;

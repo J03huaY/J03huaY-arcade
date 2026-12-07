@@ -95,12 +95,6 @@
 		outline-offset: 1px;
 	}
 
-	.hint {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		color: var(--color-text-muted);
-	}
-
 	:global(.field-error),
 	:global(.form-error) {
 		margin: 0;
