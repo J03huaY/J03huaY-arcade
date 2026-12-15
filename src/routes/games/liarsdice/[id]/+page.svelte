@@ -55,15 +55,19 @@
 	});
 </script>
 
+<svelte:head>
+	<title>Liar's Dice room — Hanfei Yang</title>
+</svelte:head>
+
 <h1>Liar's Dice</h1>
 {#if message}
-	<p role="alert">{message}</p>
+	<p class="form-error" role="alert">{message}</p>
 {/if}
 
 {#if view === null}
 	<p>Connecting…</p>
 {:else}
-	<p>
+	<p class="status" class:my-turn={view.turn === myId} role="status">
 		{#if view.status === 'waiting'}
 			Waiting for players ({view.players.length} joined)
 		{:else if view.status === 'playing'}
@@ -82,7 +86,7 @@
 		{#each view.players as player (player.userId)}
 			<li>
 				{player.username}{player.userId === myId ? ' (you)' : ''}
-				— {player.diceCount} dice
+				— {player.diceCount} {player.diceCount === 1 ? 'die' : 'dice'}
 				{player.status === 'disconnected' ? ' — offline' : ''}
 				{player.userId === view.turn ? ' ← turn' : ''}
 			</li>
@@ -91,7 +95,7 @@
 
 	{#if view.myDice.length > 0}
 		<h2>Your dice</h2>
-		<ul>
+		<ul class="dice">
 			{#each view.myDice as die, i (i)}
 				<li aria-label={`${die}`}>{'⚀⚁⚂⚃⚄⚅'[die - 1]}</li>
 			{/each}
@@ -139,3 +143,42 @@
 		<button type="button" disabled={!myTurn || !view.prevBid} onclick={() => {send('challenge')}}>Challenge</button>
 	{/if}
 {/if}
+
+<style>
+	.status {
+		font-weight: 600;
+		font-size: var(--font-size-lg);
+		color: var(--color-heading);
+	}
+
+	.status.my-turn {
+		color: var(--color-accent);
+	}
+
+	.dice {
+		display: flex;
+		gap: var(--space-2);
+		padding: 0;
+		list-style: none;
+		font-size: 2.5rem;
+		margin-block: var(--space-2);
+		line-height: 1;
+	}
+
+	form {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		gap: var(--space-3);
+	}
+
+	.form-error {
+		max-width: 40rem;
+		padding: var(--space-3);
+		border: 2px solid #b3261e;
+		border-radius: var(--radius);
+		background-color: #fdecea;
+		color: #b3261e;
+		font-weight: 600;
+	}
+</style>

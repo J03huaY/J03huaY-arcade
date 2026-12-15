@@ -19,6 +19,9 @@
 		};
 	}
 </script>
+<svelte:head>
+	<title>Liar's Dice — Hanfei Yang</title>
+</svelte:head>
 <h1>Liar's Dice</h1>
 {#if form?.error}
 	<p class="form-error" role="alert">{form.error}</p>
@@ -29,3 +32,15 @@
 		{pending === 'create' ? 'Creating room…' : 'New room'}
 	</button>
 </form>
+
+<style>
+	.form-error {
+		max-width: 40rem;
+		padding: var(--space-3);
+		border: 2px solid #b3261e;
+		border-radius: var(--radius);
+		background-color: #fdecea;
+		color: #b3261e;
+		font-weight: 600;
+	}
+</style>
