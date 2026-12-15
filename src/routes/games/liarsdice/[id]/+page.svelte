@@ -1,0 +1,141 @@
+<!-- Liar's Dice room: connects to the game server over WebSocket and shows the live game. -->
+<script>
+	import * as env from '$app/env/public';
+
+	let { data } = $props();
+	let view = $state(null);
+	let message = $state(null);
+	let quantity = $state(1);
+	let face = $state(2);
+
+	let ws;
+
+	const myId = $derived(data.user?.id ?? null);
+	const myTurn = $derived(view?.turn === myId);
+
+	/**
+	 * Sends one message to the game server.
+	 * @param {string} type
+	 * @param {object} [payload]
+	 */
+	function send(type, payload) {
+		message = null;   // clear the last error
+		ws?.send(JSON.stringify({ type, payload }));   // same format the server reads: { type, payload }
+	}
+
+	/**
+	 * The username of the player with this id.
+	 * @param {string} id
+	 */
+	function nameOf(id) {
+		return view.players.find((p) => p.userId === id)?.username;
+	}
+
+	$effect(() => {
+		async function connect() {
+			const res = await fetch('/ticket', { method: 'POST' });
+			const body = await res.json();
+			if (!res.ok) { message = body.error; return; }
+
+			ws = new WebSocket(env.WS_URL);
+			ws.onopen = () => {
+				ws.send(JSON.stringify({ type: 'join', payload: { ticket: body.ticket, gameId: data.gameId } }));
+			};
+
+			// state → store state, error → store error message
+			ws.onmessage = (event) => {
+				const msg = JSON.parse(event.data);
+				if (msg.type === 'state') view = msg.payload;
+				if (msg.type === 'error') message = msg.payload.message;
+			};
+		}
+
+		connect();
+		return () => ws?.close();
+	});
+</script>
+
+<h1>Liar's Dice</h1>
+{#if message}
+	<p role="alert">{message}</p>
+{/if}
+
+{#if view === null}
+	<p>Connecting…</p>
+{:else}
+	<p>
+		{#if view.status === 'waiting'}
+			Waiting for players ({view.players.length} joined)
+		{:else if view.status === 'playing'}
+			{myTurn ? 'Your turn' : `${nameOf(view.turn)}'s turn`}
+		{:else}
+			Game over: {view.winner === myId ? 'You won!' : `${nameOf(view.winner)} won`}
+		{/if}
+	</p>
+
+	{#if view.status === 'waiting'}
+		<button type="button" onclick={() => send('start')}>Start game</button>
+	{/if}
+
+	<h2>Players</h2>
+	<ul>
+		{#each view.players as player (player.userId)}
+			<li>
+				{player.username}{player.userId === myId ? ' (you)' : ''}
+				— {player.diceCount} dice
+				{player.status === 'disconnected' ? ' — offline' : ''}
+				{player.userId === view.turn ? ' ← turn' : ''}
+			</li>
+		{/each}
+	</ul>
+
+	{#if view.myDice.length > 0}
+		<h2>Your dice</h2>
+		<ul>
+			{#each view.myDice as die, i (i)}
+				<li aria-label={`${die}`}>{'⚀⚁⚂⚃⚄⚅'[die - 1]}</li>
+			{/each}
+		</ul>
+	{/if}
+
+	{#if view.lastReveal}
+		<h2>Last challenge</h2>
+		<p>
+			{nameOf(view.lastReveal.challenger)} challenged {nameOf(view.lastReveal.bid.by)}'s bid of
+			{view.lastReveal.bid.quantity} × {view.lastReveal.bid.face}.
+			There were {view.lastReveal.realCount}.
+			{nameOf(view.lastReveal.loser)} lost a die.
+		</p>
+		<ul>
+			{#each view.lastReveal.dice as hand (hand.userId)}
+				<li>{nameOf(hand.userId)}: {hand.dice.join(', ')}</li>
+			{/each}
+		</ul>
+	{/if}
+
+	{#if view.prevBid && view.status === 'playing'}
+		<p>
+			Last bid: {nameOf(view.prevBid.by)} bid {view.prevBid.quantity} × {view.prevBid.face}
+		</p>
+	{/if}
+
+	{#if view.status === 'playing'}
+		<form onsubmit={(e) => { e.preventDefault(); send('bid', { quantity, face }) }}>
+			<label>
+				Quantity
+				<input type="number" min="1" bind:value={quantity} />
+			</label>
+			<label>
+				Face
+				<select bind:value={face}>
+					{#each [2, 3, 4, 5, 6] as f (f)}
+						<option value={f}>{f}</option>
+					{/each}
+				</select>
+			</label>
+			<button type="submit" disabled={!myTurn}>Bid</button>
+		</form>
+
+		<button type="button" disabled={!myTurn || !view.prevBid} onclick={() => {send('challenge')}}>Challenge</button>
+	{/if}
+{/if}

@@ -9,6 +9,7 @@
 		{ href: '/game', label: 'Puzzle' },
 		{ href: '/2048', label: '2048' },
 		{ href: '/games/battleship', label: 'Battleship' },
+		{ href: '/games/liarsdice', label: "Liar's Dice" },
 		{ href: '/about', label: 'About' },
 		{ href: '/contact', label: 'Contact' }
 	];

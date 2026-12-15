@@ -12,5 +12,13 @@ export const variables = defineEnvVars({
 			if (!value) throw new Error('API_URL must be set, e.g. API_URL=http://localhost:3000');
 			return value.replace(/\/+$/, ''); // no trailing slash, so API_URL + '/api/...' is a clean URL
 		}
+	},
+	WS_URL: {
+		public: true,
+		description: 'Where the browser opens the WebSocket, e.g. ws://localhost:3000/ws',
+		schema: (value) => {
+			if (!value) throw new Error('WS_URL must be set, e.g. WS_URL=ws://localhost:3000/ws');
+			return value;
+		}
 	}
 });
