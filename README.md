@@ -337,5 +337,8 @@ break can take about a minute.
 
 ## Lighthouse
 
-Measured on the live site for Project 3, before Liar's Dice and GitHub login were added: every
-page scored 100 for Accessibility, Best Practices and SEO, and 98–100 for Performance.
+Measured again on the live site for Project 4, after Liar's Dice and GitHub login were added:
+100 for Accessibility, 100 for Performance, 96 for Best Practices and 91 for SEO.
+
+For Project 3, before those were added, every page scored 100 for Accessibility, Best Practices
+and SEO, and 98–100 for Performance.
