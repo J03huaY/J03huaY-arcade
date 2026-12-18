@@ -1,5 +1,5 @@
 // Liar's Dice lobby: only logged-in users, and the "create" action makes a new room.
-import { error, fail, redirect } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import { api } from '#lib/server/api.js';
 
 export function load({ locals }) {
