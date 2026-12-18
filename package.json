@@ -21,7 +21,7 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@firefly13/arcade-core": "^0.3.0"
+		"@firefly13/arcade-core": "^0.4.0"
 	},
 	"engines": {
 		"node": ">=22"
