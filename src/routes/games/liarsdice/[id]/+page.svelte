@@ -1,6 +1,7 @@
 <!-- Liar's Dice room: connects to the game server over WebSocket and shows the live game. -->
 <script>
 	import * as env from '$app/env/public';
+    import { isHigherBid } from '@firefly13/arcade-core';
 
 	let { data } = $props();
 	let view = $state(null);
@@ -12,6 +13,9 @@
 
 	const myId = $derived(data.user?.id ?? null);
 	const myTurn = $derived(view?.turn === myId);
+
+
+    const bidIsHigher = $derived(isHigherBid({ quantity, face }, view?.prevBid ?? null));
 
 	/**
 	 * Sends one message to the game server.
@@ -146,7 +150,7 @@
 					{/each}
 				</select>
 			</label>
-			<button type="submit" disabled={!myTurn}>Bid</button>
+			<button type="submit" disabled={!myTurn || !bidIsHigher}>Bid</button>
 		</form>
 
 		<button type="button" disabled={!myTurn || !view.prevBid} onclick={() => {send('challenge')}}>Challenge</button>
