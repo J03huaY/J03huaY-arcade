@@ -137,7 +137,7 @@
 			padding-bottom: var(--space-2);
 		}
 
-		/* six links in a 3 x 2 grid, so they line up even at 320px */
+		/* the links in a grid of 3 columns (seven links: three rows), so they line up even at 320px */
 		ul {
 			display: grid;
 			grid-template-columns: repeat(3, 1fr);

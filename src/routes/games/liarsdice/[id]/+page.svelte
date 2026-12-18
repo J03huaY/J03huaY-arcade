@@ -48,6 +48,11 @@
 				if (msg.type === 'state') view = msg.payload;
 				if (msg.type === 'error') message = msg.payload.message;
 			};
+
+			// the server or the network closed the socket: the game on screen is now out of date
+			ws.onclose = () => {
+				message = 'Connection lost. Reload the page to rejoin.';
+			};
 		}
 
 		connect();
@@ -88,7 +93,7 @@
 				{player.username}{player.userId === myId ? ' (you)' : ''}
 				— {player.diceCount} {player.diceCount === 1 ? 'die' : 'dice'}
 				{player.status === 'disconnected' ? ' — offline' : ''}
-				{player.userId === view.turn ? ' ← turn' : ''}
+				{player.userId === view.turn ? ' — playing now' : ''}
 			</li>
 		{/each}
 	</ul>
@@ -102,26 +107,30 @@
 		</ul>
 	{/if}
 
-	{#if view.lastReveal}
-		<h2>Last challenge</h2>
-		<p>
-			{nameOf(view.lastReveal.challenger)} challenged {nameOf(view.lastReveal.bid.by)}'s bid of
-			{view.lastReveal.bid.quantity} × {view.lastReveal.bid.face}.
-			There were {view.lastReveal.realCount}.
-			{nameOf(view.lastReveal.loser)} lost a die.
-		</p>
-		<ul>
-			{#each view.lastReveal.dice as hand (hand.userId)}
-				<li>{nameOf(hand.userId)}: {hand.dice.join(', ')}</li>
-			{/each}
-		</ul>
-	{/if}
+	<div aria-live="polite">
+		{#if view.lastReveal}
+			<h2>Last challenge</h2>
+			<p>
+				{nameOf(view.lastReveal.challenger)} challenged {nameOf(view.lastReveal.bid.by)}'s bid of
+				{view.lastReveal.bid.quantity} × {view.lastReveal.bid.face}.
+				There were {view.lastReveal.realCount}.
+				{nameOf(view.lastReveal.loser)} lost a die.
+			</p>
+			<ul>
+				{#each view.lastReveal.dice as hand (hand.userId)}
+					<li>{nameOf(hand.userId)}: {hand.dice.join(', ')}</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
 
-	{#if view.prevBid && view.status === 'playing'}
-		<p>
-			Last bid: {nameOf(view.prevBid.by)} bid {view.prevBid.quantity} × {view.prevBid.face}
-		</p>
-	{/if}
+	<div aria-live="polite">
+		{#if view.prevBid && view.status === 'playing'}
+			<p>
+				Last bid: {nameOf(view.prevBid.by)} bid {view.prevBid.quantity} × {view.prevBid.face}
+			</p>
+		{/if}
+	</div>
 
 	{#if view.status === 'playing'}
 		<form onsubmit={(e) => { e.preventDefault(); send('bid', { quantity, face }) }}>
@@ -170,6 +179,7 @@
 		flex-wrap: wrap;
 		align-items: end;
 		gap: var(--space-3);
+		margin-bottom: var(--space-3);
 	}
 
 	.form-error {
@@ -180,5 +190,41 @@
 		background-color: #fdecea;
 		color: #b3261e;
 		font-weight: 600;
+	}
+
+	button {
+		font: inherit;
+		font-weight: 600;
+		min-height: 44px;
+		padding: var(--space-2) var(--space-5);
+		border: none;
+		border-radius: var(--radius);
+		background-color: var(--color-accent);
+		color: #fff;
+		cursor: pointer;
+	}
+
+	button:disabled {
+		opacity: 0.5;
+		cursor: not-allowed;
+	}
+
+	label {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		font-weight: 600;
+		color: var(--color-heading);
+	}
+
+	input,
+	select {
+		font: inherit;
+		min-height: 44px;
+		padding: var(--space-2) var(--space-3);
+		border: 1px solid var(--color-text-muted);
+		border-radius: var(--radius);
+		background-color: var(--color-surface);
+		color: var(--color-text);
 	}
 </style>

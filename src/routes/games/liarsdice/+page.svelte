@@ -43,4 +43,22 @@
 		color: #b3261e;
 		font-weight: 600;
 	}
+
+	button {
+		font: inherit;
+		font-weight: 600;
+		min-height: 44px;
+		padding: var(--space-2) var(--space-5);
+		border: none;
+		border-radius: var(--radius);
+		background-color: var(--color-accent);
+		color: #fff;
+		cursor: pointer;
+	}
+
+	button:disabled {
+		opacity: 0.7;
+		cursor: progress;
+	}
 </style>
+
