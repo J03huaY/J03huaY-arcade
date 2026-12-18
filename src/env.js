@@ -20,5 +20,12 @@ export const variables = defineEnvVars({
 			if (!value) throw new Error('WS_URL must be set, e.g. WS_URL=ws://localhost:3000/ws');
 			return value;
 		}
+	},
+	GITHUB_CLIENT_ID: {
+		description: 'Client ID of the GitHub OAuth app: one app for localhost, another for Render',
+		schema: (value) => {
+			if (!value) throw new Error('GITHUB_CLIENT_ID must be set, see the GitHub OAuth app settings');
+			return value;
+		}
 	}
 });

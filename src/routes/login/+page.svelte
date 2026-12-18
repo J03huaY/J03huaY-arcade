@@ -59,6 +59,9 @@
 	</button>
 </form>
 
+<!-- a normal page load, not SvelteKit's client-side navigation: /auth/github is a server route that sends the browser on to GitHub -->
+<p><a href="/auth/github" data-sveltekit-reload>Log in with GitHub</a></p>
+
 <p>Don't have an account yet? <a href="/register">Register</a></p>
 
 <style>
